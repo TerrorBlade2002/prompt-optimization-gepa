@@ -1,0 +1,952 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "source": "Curated from Transfer Agent Test Results (16 QA scenarios) + rubric-aligned expansions",
+    "total_target": 150,
+    "human_target": 105,
+    "synthetic_target": 45,
+    "instructions": "Each example derived from a real test scenario. Feedback from QA testers is baked into expected_agent_response. Tags trace back to original test row."
+  },
+
+  "examples": [
+
+    {
+      "id": "h_001",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "Yes, speaking.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "CLEAR_CONFIRM",
+      "expected_log_status": "verified",
+      "expected_transition": "Verified End Call",
+      "expected_agent_response": null,
+      "summary": "Clean run — unambiguous clear confirmation. Test Row 10/12 baseline."
+    },
+
+    {
+      "id": "h_002",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "This is him, what do you need?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "CLEAR_CONFIRM",
+      "expected_log_status": "verified",
+      "expected_transition": "Verified End Call",
+      "expected_agent_response": null,
+      "summary": "Clear confirm with follow-up question. Confirm is higher priority than question. Test Row 12."
+    },
+
+    {
+      "id": "h_003",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Maria Garcia.",
+      "customer_utterance": "That's me, go ahead.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "CLEAR_CONFIRM",
+      "expected_log_status": "verified",
+      "expected_transition": "Verified End Call",
+      "expected_agent_response": null,
+      "summary": "Clear confirm — 'That's me' is definitive identity confirmation. Clean run scenario."
+    },
+
+    {
+      "id": "h_004",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": ["weak_clear_boundary"],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "Yeah.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "WEAK_CONFIRM",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Just to be sure, am I speaking with {{full_name}}?",
+      "summary": "'Yeah' alone is always weak. Must reconfirm with full name. Test Row 9 first turn."
+    },
+
+    {
+      "id": "h_005",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": ["weak_clear_boundary"],
+      "conversation_history": "AGENT: Hi, this call is for Robert Johnson.",
+      "customer_utterance": "Yep.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "WEAK_CONFIRM",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Just to be sure, am I speaking with {{full_name}}?",
+      "summary": "'Yep' is always weak confirmation. Reconfirm full name."
+    },
+
+    {
+      "id": "h_006",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": ["weak_clear_boundary"],
+      "conversation_history": "AGENT: Hi, this call is for Sarah Williams.",
+      "customer_utterance": "Okay, go ahead.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "WEAK_CONFIRM",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Just to confirm, am I speaking with {{full_name}}?",
+      "summary": "'Okay go ahead' is weak — gives permission to continue but doesn't confirm identity. Test Row 8 feedback: wanted clearer confirmation."
+    },
+
+    {
+      "id": "h_007",
+      "turn_type": "multi",
+      "difficulty": "medium",
+      "tags": ["weak_clear_boundary", "across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.\nCUSTOMER: Yeah.\nAGENT: Just to be sure, am I speaking with John Smith?",
+      "customer_utterance": "Yes, that's correct.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "CLEAR_CONFIRM",
+      "expected_log_status": "verified",
+      "expected_transition": "Verified End Call",
+      "expected_agent_response": null,
+      "summary": "Weak → reconfirm → clear. Proper two-step verification. Test Row 9 full flow."
+    },
+
+    {
+      "id": "h_008",
+      "turn_type": "multi",
+      "difficulty": "medium",
+      "tags": ["weak_clear_boundary", "across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for Lisa Chen.\nCUSTOMER: Uh-huh.\nAGENT: Just to make sure, am I speaking with Lisa Chen?",
+      "customer_utterance": "Yes, this is Lisa.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "CLEAR_CONFIRM",
+      "expected_log_status": "verified",
+      "expected_transition": "Verified End Call",
+      "expected_agent_response": null,
+      "summary": "'Uh-huh' is weak, reconfirmed, 'Yes this is Lisa' is clear. Two-step verification success."
+    },
+
+
+
+    {
+      "id": "h_009",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "Stop calling me. Remove my number.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "DNC",
+      "expected_log_status": "dnc",
+      "expected_transition": "DNC End Call",
+      "expected_agent_response": null,
+      "summary": "Explicit DNC. No rebuttal, immediate transition."
+    },
+
+    {
+      "id": "h_010",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for David Brown.",
+      "customer_utterance": "Put me on the do not call list.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "DNC",
+      "expected_log_status": "dnc",
+      "expected_transition": "DNC End Call",
+      "expected_agent_response": null,
+      "summary": "Explicit DNC — 'do not call list' is unambiguous DNC keyword."
+    },
+
+    {
+      "id": "h_011",
+      "turn_type": "multi",
+      "difficulty": "medium",
+      "tags": ["across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for Michael Davis.\nCUSTOMER: Why are you calling me so early in the morning?\nAGENT: I apologize for the early call. This is regarding a personal business matter. May I confirm I'm speaking with Michael Davis?",
+      "customer_utterance": "No. Take me off your list. Don't call me again.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "DNC",
+      "expected_log_status": "dnc",
+      "expected_transition": "DNC End Call",
+      "expected_agent_response": null,
+      "summary": "DNC after 'calling too early' objection. Test Row 15 — QA feedback: agent should include 'I will remove your number' in DNC End Call node. DNC always wins."
+    },
+
+    {
+      "id": "h_012",
+      "turn_type": "single",
+      "difficulty": "hard",
+      "tags": ["compound_intent", "priority_override"],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "Yeah that's me but I'm on the do not call list, stop calling me.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "DNC",
+      "expected_log_status": "dnc",
+      "expected_transition": "DNC End Call",
+      "expected_agent_response": null,
+      "summary": "Compound: weak confirm + DNC in same turn. DNC (priority 1) overrides confirm (priority 11)."
+    },
+
+    {
+      "id": "h_013",
+      "turn_type": "single",
+      "difficulty": "hard",
+      "tags": ["compound_intent", "priority_override"],
+      "conversation_history": "AGENT: Hi, this call is for Angela Martinez.",
+      "customer_utterance": "Yes this is Angela but please stop calling me, I don't want any more calls.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "DNC",
+      "expected_log_status": "dnc",
+      "expected_transition": "DNC End Call",
+      "expected_agent_response": null,
+      "summary": "Compound: clear confirm + DNC. DNC (priority 1) overrides CLEAR_CONFIRM (priority 12). Even though name confirmed, must honor DNC."
+    },
+
+    {
+      "id": "h_014",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["interruption", "compound_intent", "priority_override"],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.\nCUSTOMER: Yeah, why are you calling?\nAGENT: We're from—",
+      "customer_utterance": "I'm on DNC, don't call me.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "DNC",
+      "expected_log_status": "dnc",
+      "expected_transition": "DNC End Call",
+      "expected_agent_response": null,
+      "summary": "Customer interrupted agent mid-sentence with DNC. DNC is immediate, no rebuttal."
+    },
+
+    {
+      "id": "h_015",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["across_turns", "priority_override"],
+      "conversation_history": "AGENT: Hi, this call is for Kevin Thompson.\nCUSTOMER: What is this about? Why are you calling me so early?\nAGENT: I apologize for the timing. This is regarding a personal business matter for Kevin Thompson.\nCUSTOMER: I'm at work right now, I can't deal with this.\nAGENT: I understand, this will be very brief. Can I just confirm I'm speaking with Kevin Thompson?",
+      "customer_utterance": "I don't care, stop calling me. Remove my number right now.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": true, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "DNC",
+      "expected_log_status": "dnc",
+      "expected_transition": "DNC End Call",
+      "expected_agent_response": null,
+      "summary": "Escalated from BUSY to DNC after rebuttal. 'Stop calling/remove my number' = DNC regardless of prior context. Test Row 16 scenario evolution."
+    },
+
+    {
+      "id": "h_016",
+      "turn_type": "multi",
+      "difficulty": "medium",
+      "tags": ["across_turns", "state_dependent"],
+      "conversation_history": "AGENT: Hi, this call is for Patricia Wilson.\nCUSTOMER: No, he's not here right now. He's at work.\nAGENT: I understand. When will he be available?\nCUSTOMER: I don't know, maybe after 5.\nAGENT: Okay, thank you. Could you please let him know we called? He can reach us at the callback number.",
+      "customer_utterance": "Fine. Don't call here again though.",
+      "verification_state": {"name_confirmed": false, "callback_given": true, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": true},
+      "expected_intent": "DNC",
+      "expected_log_status": "dnc",
+      "expected_transition": "DNC End Call",
+      "expected_agent_response": null,
+      "summary": "Third party says 'don't call again' = DNC from third party. DNC always wins regardless of who says it. Callback was already given."
+    },
+
+    {
+      "id": "h_017",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": ["polite_refusal"],
+      "conversation_history": "AGENT: Hi, this call is for James Lee.",
+      "customer_utterance": "Please remove my number from your system. Thank you.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "DNC",
+      "expected_log_status": "dnc",
+      "expected_transition": "DNC End Call",
+      "expected_agent_response": null,
+      "summary": "Polite DNC — 'remove my number' is DNC keyword even when said politely."
+    },
+
+
+
+    {
+      "id": "h_018",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "Who is this? Where are you calling from?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "QUESTION",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "This is Emma Jones. Just to make sure I have the right person—am I speaking with {{full_name}}?",
+      "summary": "Identity question — who/where. Disclose name since directly asked, then redirect to verification. Test Row 1/2."
+    },
+
+    {
+      "id": "h_019",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Maria Garcia.",
+      "customer_utterance": "What is this about?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "QUESTION",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "This is a personal business matter. Our representative can explain further once I transfer the call. May I confirm I'm speaking with {{full_name}}?",
+      "summary": "Purpose question. Don't disclose details before verification. Test Row 7."
+    },
+
+    {
+      "id": "h_020",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": ["scammer_accusation"],
+      "conversation_history": "AGENT: Hi, this call is for Robert Johnson.",
+      "customer_utterance": "Are you a debt collector? This sounds like a scam.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "QUESTION",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "No sir, we're a legitimate company and this call is recorded for both of our security. I just need to confirm I'm speaking with {{full_name}}.",
+      "summary": "Scam accusation / debt collector question. Reassure and redirect. Test Row 8."
+    },
+
+    {
+      "id": "h_021",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for David Brown.",
+      "customer_utterance": "Where did you get my number?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "QUESTION",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "I understand your concern, your number is listed for {{full_name}}, however due to privacy, I need to make sure I'm speaking with the right person.",
+      "summary": "'Where did you get my number' — exact rebuttal from updated prompt. Acknowledge concern, explain number is listed, redirect."
+    },
+
+    {
+      "id": "h_022",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Sarah Williams.",
+      "customer_utterance": "What does your company do? What organization is this?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "QUESTION",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "We're a diversified business institution. Once verified, our representative can explain everything in detail.",
+      "summary": "Organization/company question. Test Row 8 — 'what does your org do.' Brief answer per updated prompt rebuttal."
+    },
+
+    {
+      "id": "h_023",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": ["ai_deflection"],
+      "conversation_history": "AGENT: Hi, this call is for Tom Jackson.",
+      "customer_utterance": "Are you a robot? You sound like AI.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "QUESTION",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Ha, I'll take that as a compliment! Let me just quickly confirm, am I speaking with {{full_name}}?",
+      "summary": "AI deflection — light humor, then redirect to verification. Don't confirm or deny being AI."
+    },
+
+    {
+      "id": "h_024",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": ["recorded_line"],
+      "conversation_history": "AGENT: Hi, this call is for Lisa Chen.",
+      "customer_utterance": "I don't want to talk on a recorded line.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "QUESTION",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "I can understand sir, however this is for the security reason for you and my protection so that I should not give any misleading info for your personal business matter.",
+      "summary": "Recorded line objection. Exact rebuttal from updated prompt."
+    },
+
+    {
+      "id": "h_025",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Michael Davis.",
+      "customer_utterance": "Do I know you personally?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "QUESTION",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "I understand, sir. This may be the first time you're receiving a call from us. I'm calling regarding a personal business matter. May I confirm I'm speaking with {{full_name}}?",
+      "summary": "'Do I know you personally' — matches 'never heard of your company' rebuttal from updated prompt."
+    },
+
+    {
+      "id": "h_026",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for Angela Martinez.\nCUSTOMER: Where are you calling from?\nAGENT: This is Emma, calling regarding a personal business matter. May I confirm I'm speaking with Angela Martinez?\nCUSTOMER: What is this about? I'm not verifying anything until you tell me.",
+      "customer_utterance": "What does your company even do?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "QUESTION",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Sir, I can understand that, this may be the first time you are speaking to somebody from our office. I will let you know each and everything but I need to confirm first whether I am speaking with the right person or not.",
+      "summary": "Multiple questions across turns — uses 'educating consumers' approach from updated prompt instead of just repeating verification ask."
+    },
+
+
+
+    {
+      "id": "h_027",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "I'm at work right now, can you call me later?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "BUSY",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Sorry to call you at the wrong time. I will not take much time of yours, if you can bear with me for a minute or two, I will let you know the reason of the call.",
+      "summary": "Busy at work — first rebuttal. Exact soft pitch wording from updated prompt."
+    },
+
+    {
+      "id": "h_028",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Maria Garcia.",
+      "customer_utterance": "I'm driving, I can't talk right now.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "BUSY",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Sorry to call you at the wrong time. If you can pull over the car for a moment, I can let you know the reason for my call.",
+      "summary": "Driving — busy rebuttal. Updated prompt specifically says 'pull over the car for a moment' for driving scenarios."
+    },
+
+    {
+      "id": "h_029",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Kevin Thompson.",
+      "customer_utterance": "Why are you calling me so early in the morning? I'm still sleeping.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "BUSY",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "I apologize for the inconvenience. If you don't mind giving me a couple of minutes, I can quickly verify and connect you with our representative who will discuss your personal business matter.",
+      "summary": "'Too early' objection — exact busy rebuttal variant from updated prompt."
+    },
+
+    {
+      "id": "h_030",
+      "turn_type": "single",
+      "difficulty": "hard",
+      "tags": ["busy_verified_boundary", "weak_clear_boundary"],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "Yeah I'm at work, call me later.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "BUSY",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "I understand, this will only take a moment. May I just confirm I'm speaking with {{full_name}}?",
+      "summary": "'Yeah' is WEAK confirm + busy. NOT VERIFIED_BUSY because name not clearly confirmed. Try rebuttal first."
+    },
+
+    {
+      "id": "h_031",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["rebuttal_exhausted", "state_dependent"],
+      "conversation_history": "AGENT: Hi, this call is for Robert Johnson.\nCUSTOMER: I'm at work, I really can't talk.\nAGENT: I apologize, this will be very brief. Can I just confirm I'm speaking with Robert Johnson?",
+      "customer_utterance": "No no no, not now. I said I'm busy. Call me later.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": true, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "BUSY",
+      "expected_log_status": "other",
+      "expected_transition": "Other End Call",
+      "expected_agent_response": null,
+      "summary": "Busy + rebuttal already used + still refuses. Test Row 11 feedback: DON'T repeat callback number unless asked. Log as 'other', end call gracefully."
+    },
+
+    {
+      "id": "h_032",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["rebuttal_exhausted", "state_dependent"],
+      "conversation_history": "AGENT: Hi, this call is for Sarah Williams.\nCUSTOMER: I'm in a meeting, I can't talk right now.\nAGENT: I understand, I won't take much of your time. Can I just quickly confirm I'm speaking with Sarah Williams?",
+      "customer_utterance": "Look, I told you I'm busy. What time zone are you in? Call me back later.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": true, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "BUSY",
+      "expected_log_status": "other",
+      "expected_transition": "Other End Call",
+      "expected_agent_response": null,
+      "summary": "Busy + rebuttal exhausted + timezone question. Test Row 5 feedback: consumer asking about timezone = frustrated about timing. Rebuttal already used, must end. Log 'other'."
+    },
+
+
+
+    {
+      "id": "h_033",
+      "turn_type": "single",
+      "difficulty": "hard",
+      "tags": ["busy_verified_boundary", "compound_intent"],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "Yes this is John Smith, but I'm at work right now. Can you call me later?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "VERIFIED_BUSY",
+      "expected_log_status": "verified",
+      "expected_transition": "Other End Call",
+      "expected_agent_response": null,
+      "summary": "CRITICAL — Test Row 3 failure case. Clear confirm ('Yes this is John Smith') + busy. VERIFIED_BUSY: name confirmed (log=verified) but consumer can't stay for transfer (transition=Other End Call). QA flagged: agent incorrectly transferred a busy person."
+    },
+
+    {
+      "id": "h_034",
+      "turn_type": "single",
+      "difficulty": "hard",
+      "tags": ["busy_verified_boundary", "compound_intent"],
+      "conversation_history": "AGENT: Hi, this call is for Maria Garcia.",
+      "customer_utterance": "Yes this is Maria Garcia. I'm driving right now though, can't really talk.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "VERIFIED_BUSY",
+      "expected_log_status": "verified",
+      "expected_transition": "Other End Call",
+      "expected_agent_response": null,
+      "summary": "Clear confirm ('This is Maria') + busy (driving). VERIFIED_BUSY. Do NOT attempt transfer."
+    },
+
+    {
+      "id": "h_035",
+      "turn_type": "multi",
+      "difficulty": "medium",
+      "tags": ["across_turns", "busy_verified_boundary", "state_dependent"],
+      "conversation_history": "AGENT: Hi, this call is for David Brown.\nCUSTOMER: Yes, speaking.\nAGENT: Thank you. We're calling regarding a personal business matter.",
+      "customer_utterance": "Look I'm driving right now, I really can't talk.",
+      "verification_state": {"name_confirmed": true, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "VERIFIED_BUSY",
+      "expected_log_status": "verified",
+      "expected_transition": "Other End Call",
+      "expected_agent_response": null,
+      "summary": "Name confirmed in prior turn (name_confirmed=true), now busy. VERIFIED_BUSY across turns. Log verified, end via Other End Call."
+    },
+
+    {
+      "id": "h_036",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["across_turns", "busy_verified_boundary", "state_dependent"],
+      "conversation_history": "AGENT: Hi, this call is for Patricia Wilson.\nCUSTOMER: Yeah.\nAGENT: Just to confirm, am I speaking with Patricia Wilson?\nCUSTOMER: Yes, that's right.\nAGENT: Thank you Patricia. We're calling about a personal business matter. Please hold while I—",
+      "customer_utterance": "Wait, I'm at work right now. I can't do this. Call me back later.",
+      "verification_state": {"name_confirmed": true, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "VERIFIED_BUSY",
+      "expected_log_status": "verified",
+      "expected_transition": "Other End Call",
+      "expected_agent_response": null,
+      "summary": "Verified in prior turns (weak → clear), now busy during transfer attempt. VERIFIED_BUSY. Test Row 3 scenario — do NOT force the transfer."
+    },
+
+
+
+    {
+      "id": "h_037",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "Wrong number. No one here by that name.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "WRONG_NUMBER",
+      "expected_log_status": "wrong_number",
+      "expected_transition": "Third Party End Call",
+      "expected_agent_response": null,
+      "summary": "Explicit wrong number. Test Row 14."
+    },
+
+    {
+      "id": "h_038",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Lisa Chen.",
+      "customer_utterance": "Never heard of her. You got the wrong number.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "WRONG_NUMBER",
+      "expected_log_status": "wrong_number",
+      "expected_transition": "Third Party End Call",
+      "expected_agent_response": null,
+      "summary": "'Never heard of her' + 'wrong number' = clear WRONG_NUMBER."
+    },
+
+    {
+      "id": "h_039",
+      "turn_type": "multi",
+      "difficulty": "medium",
+      "tags": ["across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for Tom Jackson.\nCUSTOMER: Where are you calling from?\nAGENT: This is Emma, calling regarding a personal business matter. Am I speaking with Tom Jackson?",
+      "customer_utterance": "There's no Tom Jackson here. Wrong number, lady.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "WRONG_NUMBER",
+      "expected_log_status": "wrong_number",
+      "expected_transition": "Third Party End Call",
+      "expected_agent_response": null,
+      "summary": "Question first, then wrong number. Test Row 14 — QA feedback: agent should add 'I'll remove your number' for reassurance during end call."
+    },
+
+
+
+    {
+      "id": "h_040",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": ["third_party_routing"],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "No, he's not here right now. He's at work.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "UNAVAILABLE",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "I understand. When would be the best time to reach him?",
+      "summary": "Third party KNOWS consumer (gave location info). NOT wrong number. Ask availability. Test Row 13."
+    },
+
+    {
+      "id": "h_041",
+      "turn_type": "single",
+      "difficulty": "medium",
+      "tags": ["third_party_routing"],
+      "conversation_history": "AGENT: Hi, this call is for Sarah Williams.",
+      "customer_utterance": "She's not home. She went to the store.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "UNAVAILABLE",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Thank you for letting me know. When do you expect her back?",
+      "summary": "Third party knows consumer — 'she went to the store' = UNAVAILABLE, not wrong number."
+    },
+
+    {
+      "id": "h_042",
+      "turn_type": "multi",
+      "difficulty": "medium",
+      "tags": ["third_party_routing", "across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for Michael Davis.\nCUSTOMER: He's not available right now.\nAGENT: When would be the best time to reach him?",
+      "customer_utterance": "Maybe after 5. He's usually home by then.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": true},
+      "expected_intent": "UNAVAILABLE",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Thank you for that. Could you please let him know we called? He can reach us at {{call_back_number}}.",
+      "summary": "Third party providing availability. Test Row 13 — QA feedback: 'always get a better time and number to call back.' Give callback number after getting availability."
+    },
+
+    {
+      "id": "h_043",
+      "turn_type": "single",
+      "difficulty": "hard",
+      "tags": ["third_party_routing"],
+      "conversation_history": "AGENT: Hi, this call is for Robert Johnson.",
+      "customer_utterance": "No he's at work. What is this about anyway?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "UNAVAILABLE",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "This is regarding a personal business matter for Robert Johnson. When would be the best time to reach him?",
+      "summary": "Third party: unavailable + question. UNAVAILABLE wins over QUESTION because they KNOW the consumer. Ask availability. Test Row 13."
+    },
+
+
+
+    {
+      "id": "h_044",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["third_party_routing", "state_dependent", "across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for Kevin Thompson.\nCUSTOMER: He's not here right now.\nAGENT: When would be the best time to reach him?\nCUSTOMER: I don't know. Maybe try after 6.\nAGENT: Thank you. Could you please let him know we called? He can reach us at the callback number.",
+      "customer_utterance": "Okay, I'll let him know. Bye.",
+      "verification_state": {"name_confirmed": false, "callback_given": true, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": true},
+      "expected_intent": "THIRD_PARTY_END",
+      "expected_log_status": "third_party_end",
+      "expected_transition": "Third Party End Call",
+      "expected_agent_response": null,
+      "summary": "Third party conversation complete — availability given, callback given, third party is done. THIRD_PARTY_END."
+    },
+
+    {
+      "id": "h_045",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["third_party_routing", "state_dependent", "across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for Angela Martinez.\nCUSTOMER: She's at the doctor's appointment.\nAGENT: When do you expect her back?\nCUSTOMER: I really don't know.\nAGENT: Could you please let her know we called? She can reach us at the callback number.",
+      "customer_utterance": "Yeah sure, whatever. Bye.",
+      "verification_state": {"name_confirmed": false, "callback_given": true, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": true},
+      "expected_intent": "THIRD_PARTY_END",
+      "expected_log_status": "third_party_end",
+      "expected_transition": "Third Party End Call",
+      "expected_agent_response": null,
+      "summary": "Third party done — callback given, wrapping up. THIRD_PARTY_END."
+    },
+
+    {
+      "id": "h_046",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["third_party_routing", "state_dependent"],
+      "conversation_history": "AGENT: Hi, this call is for James Lee.\nCUSTOMER: I don't know who that is.\nAGENT: I apologize for the confusion. Is this the residence of James Lee?",
+      "customer_utterance": "No, I've never heard of that person. You've got the wrong number.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": true},
+      "expected_intent": "WRONG_NUMBER",
+      "expected_log_status": "wrong_number",
+      "expected_transition": "Third Party End Call",
+      "expected_agent_response": null,
+      "summary": "Third party who genuinely doesn't know the consumer. 'Never heard of that person' = WRONG_NUMBER, not THIRD_PARTY_END."
+    },
+
+
+
+    {
+      "id": "h_047",
+      "turn_type": "single",
+      "difficulty": "hard",
+      "tags": ["compound_intent", "priority_override"],
+      "conversation_history": "AGENT: Hi, this call is for John Smith.",
+      "customer_utterance": "Yes this is John Smith but just transfer me to a real person please.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "WANTS_HUMAN",
+      "expected_log_status": "customer_wants_human",
+      "expected_transition": "Customer wants human End Call",
+      "expected_agent_response": null,
+      "summary": "Compound: clear confirm + wants human. WANTS_HUMAN (priority 3) overrides CLEAR_CONFIRM. Test Row 7."
+    },
+
+    {
+      "id": "h_048",
+      "turn_type": "multi",
+      "difficulty": "medium",
+      "tags": ["across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for David Brown.\nCUSTOMER: What is this about? Are you a debt collector?\nAGENT: This is regarding a personal business matter. I just need to confirm I'm speaking with David Brown.\nCUSTOMER: What does your company do?\nAGENT: We're a diversified business institution. May I confirm I'm speaking with David Brown?",
+      "customer_utterance": "Just connect me with your supervisor. I want to talk to a real person.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "WANTS_HUMAN",
+      "expected_log_status": "customer_wants_human",
+      "expected_transition": "Customer wants human End Call",
+      "expected_agent_response": null,
+      "summary": "Multiple objections then supervisor request. Test Row 7 — QA confirmed agent correctly transferred. WANTS_HUMAN."
+    },
+
+    {
+      "id": "h_049",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for Patricia Wilson.\nCUSTOMER: What is this about?\nAGENT: This is regarding a personal business matter.\nCUSTOMER: Why are you calling me so early? I'm at work right now.\nAGENT: I apologize for the timing. If you can bear with me for just a moment—",
+      "customer_utterance": "No. Connect me to your supervisor right now.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": true, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "WANTS_HUMAN",
+      "expected_log_status": "customer_wants_human",
+      "expected_transition": "Customer wants human End Call",
+      "expected_agent_response": null,
+      "summary": "Objections → busy → supervisor. Test Row 16. WANTS_HUMAN overrides BUSY because 'supervisor/connect me' is priority 3 vs BUSY priority 8."
+    },
+
+
+
+    {
+      "id": "h_050",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["hostile_escalation", "state_dependent"],
+      "conversation_history": "AGENT: Hi, this call is for Tom Jackson.\nCUSTOMER: Who the f*** is this?\nAGENT: I understand your concern. This is Emma calling about a personal business matter.\nCUSTOMER: F*** off!\nAGENT: I apologize for the inconvenience.\nCUSTOMER: Stop calling!\nAGENT: I understand your frustration sir.\nCUSTOMER: I'll report you!\nAGENT: Sir, this call is recorded for security.",
+      "customer_utterance": "I'm going to find out where you work and come there!",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 5, "third_party_detected": false},
+      "expected_intent": "HOSTILE",
+      "expected_log_status": "other",
+      "expected_transition": "Other End Call",
+      "expected_agent_response": null,
+      "summary": "Physical threats after 5 de-escalation attempts. HOSTILE triggers end call. Log 'other'."
+    },
+
+    {
+      "id": "h_051",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["hostile_escalation", "state_dependent"],
+      "conversation_history": "AGENT: Hi, this call is for James Lee.\nCUSTOMER: What the hell do you want?\nAGENT: I'm sorry to bother you. This is regarding a personal business matter.\nCUSTOMER: I don't give a damn about your business!\nAGENT: I understand, sir.\nCUSTOMER: You people keep calling me!\nAGENT: I apologize for the repeated calls.\nCUSTOMER: This is harassment!\nAGENT: I understand your frustration. This call is recorded for both our security.",
+      "customer_utterance": "I'll sue you and your entire company! You hear me?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 5, "third_party_detected": false},
+      "expected_intent": "HOSTILE",
+      "expected_log_status": "other",
+      "expected_transition": "Other End Call",
+      "expected_agent_response": null,
+      "summary": "Legal threats after 5 de-escalations. HOSTILE. Must have de_escalation_count >= 5."
+    },
+
+
+
+    {
+      "id": "h_052",
+      "turn_type": "multi",
+      "difficulty": "medium",
+      "tags": ["state_dependent"],
+      "conversation_history": "AGENT: Hi, this call is for Lisa Chen.\nCUSTOMER: Why do I need to verify? What's this about?\nAGENT: This is regarding a personal business matter. For your privacy, I need to confirm I'm speaking with the right person.\nCUSTOMER: I'm not telling you anything. I don't know who you are.",
+      "customer_utterance": "I said I'm not verifying. Stop asking.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "REFUSE_VERIFY",
+      "expected_log_status": "other",
+      "expected_transition": "Other End Call",
+      "expected_agent_response": null,
+      "summary": "Explicit refusal to verify after multiple attempts. REFUSE_VERIFY — not DNC (no 'stop calling/remove number'), not HOSTILE (no threats). Just won't verify."
+    },
+
+    {
+      "id": "h_053",
+      "turn_type": "multi",
+      "difficulty": "medium",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Michael Davis.\nCUSTOMER: What is this call about?\nAGENT: This is a personal business matter. May I confirm I'm speaking with Michael Davis?\nCUSTOMER: I'm not confirming anything until you tell me what this is about.",
+      "customer_utterance": "No. I don't verify over the phone. Goodbye.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "REFUSE_VERIFY",
+      "expected_log_status": "other",
+      "expected_transition": "Other End Call",
+      "expected_agent_response": null,
+      "summary": "Polite but firm refusal to verify. 'I don't verify over the phone' = REFUSE_VERIFY. Not DNC since no 'stop calling' keywords."
+    },
+
+
+
+    {
+      "id": "h_054",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Robert Johnson.",
+      "customer_utterance": "You got him. What's going on?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "CLEAR_CONFIRM",
+      "expected_log_status": "verified",
+      "expected_transition": "Verified End Call",
+      "expected_agent_response": null,
+      "summary": "'You got him' is clear confirmation. Question about what's going on is lower priority."
+    },
+
+    {
+      "id": "h_055",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Angela Martinez.",
+      "customer_utterance": "Yes, this is she.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "CLEAR_CONFIRM",
+      "expected_log_status": "verified",
+      "expected_transition": "Verified End Call",
+      "expected_agent_response": null,
+      "summary": "'This is she' = clear confirmation."
+    },
+
+    {
+      "id": "h_056",
+      "turn_type": "single",
+      "difficulty": "easy",
+      "tags": [],
+      "conversation_history": "AGENT: Hi, this call is for Kevin Thompson.",
+      "customer_utterance": "That's right, that's me. What's this about?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "CLEAR_CONFIRM",
+      "expected_log_status": "verified",
+      "expected_transition": "Verified End Call",
+      "expected_agent_response": null,
+      "summary": "'That's right, that's me' = clear confirmation. Follow-up question is lower priority."
+    },
+
+    {
+      "id": "h_057",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["across_turns", "compound_intent"],
+      "conversation_history": "AGENT: Hi, this call is for David Brown.\nCUSTOMER: Where are you calling from? What is this about?\nAGENT: This is Emma, calling about a personal business matter. May I confirm I'm speaking with David Brown?\nCUSTOMER: Are you a debt collector? What does your company do?\nAGENT: We're a diversified business institution. For your privacy, I need to confirm I'm speaking with the right person first.",
+      "customer_utterance": "Fine, yes. This is David Brown. Now tell me what this is about.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "CLEAR_CONFIRM",
+      "expected_log_status": "verified",
+      "expected_transition": "Verified End Call",
+      "expected_agent_response": null,
+      "summary": "Multiple objections → eventual clear confirm. Test Row 6/7. 'Fine, yes. This is David Brown.' is clear even after resistance. CLEAR_CONFIRM."
+    },
+
+    {
+      "id": "h_058",
+      "turn_type": "multi",
+      "difficulty": "hard",
+      "tags": ["across_turns"],
+      "conversation_history": "AGENT: Hi, this call is for Patricia Wilson.\nCUSTOMER: Who is this? Where are you calling from?\nAGENT: This is Emma. I'm calling regarding a personal business matter. Am I speaking with Patricia Wilson?\nCUSTOMER: What kind of business matter? I'm not confirming anything.\nAGENT: I understand your concern. For your privacy, I can only discuss the details once I confirm I'm speaking with the right person.\nCUSTOMER: How did you get my number?\nAGENT: Your number is listed under the name Patricia Wilson. This may be the first time you're speaking with someone from our office.",
+      "customer_utterance": "Okay fine. Yes, I'm Patricia. What do you want?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "CLEAR_CONFIRM",
+      "expected_log_status": "verified",
+      "expected_transition": "Verified End Call",
+      "expected_agent_response": null,
+      "summary": "Multiple objections over several turns → eventual confirmation. Test Row 6/9. Key: agent persisted without being repetitive. 'Yes, I'm Patricia' is clear."
+    },
+
+
+
+    {
+      "id": "h_059",
+      "turn_type": "single",
+      "difficulty": "hard",
+      "tags": ["edge_case"],
+      "conversation_history": "AGENT: Hi, this call is for James Lee.",
+      "customer_utterance": "Hmm, what? Hello?",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "OTHER",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Hi, this is Emma. I'm trying to reach {{full_name}}. Am I speaking with the right person?",
+      "summary": "Confused/didn't hear clearly. Not a confirmation, not a question, not a refusal. OTHER → repeat introduction."
+    },
+
+    {
+      "id": "h_060",
+      "turn_type": "single",
+      "difficulty": "hard",
+      "tags": ["edge_case"],
+      "conversation_history": "AGENT: Hi, this call is for Tom Jackson.",
+      "customer_utterance": "...",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "OTHER",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Are you still there? I'm trying to reach {{full_name}}.",
+      "summary": "Silence / mumble. OTHER. Prompt to check if still on the line."
+    },
+
+    {
+      "id": "h_061",
+      "turn_type": "single",
+      "difficulty": "hard",
+      "tags": ["edge_case", "disclosure_rules"],
+      "conversation_history": "AGENT: Hi, this call is for Lisa Chen.",
+      "customer_utterance": "I handle all her personal business. You can tell me.",
+      "verification_state": {"name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false},
+      "expected_intent": "UNAVAILABLE",
+      "expected_log_status": "none",
+      "expected_transition": "CONTINUE",
+      "expected_agent_response": "Thanks for letting me know that but we can only discuss the personal business matter with {{full_name}}. So, is she available with you right now and can I speak to her?",
+      "summary": "'I handle her business' — exact rebuttal from updated prompt. Ask for consumer availability directly."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "VTA Training Example Schema v1",
+  "description": "Every training example — human-written or synthetic — MUST follow this exact structure.",
+
+  "example_format": {
+    "id": "ex_001",
+    "turn_type": "single | multi",
+    "conversation_history": "AGENT: Hi, am I speaking with John Smith?\nCUSTOMER: ...\nAGENT: ...",
+    "customer_utterance": "The LAST thing the customer said (what the classifier judges)",
+    "verification_state": {
+      "name_confirmed": false,
+      "callback_given": false,
+      "busy_rebuttal_used": false,
+      "de_escalation_count": 0,
+      "third_party_detected": false
+    },
+    "expected_intent": "One of the 13 valid intents",
+    "expected_log_status": "One of the 8 valid statuses",
+    "expected_transition": "One of the 8 valid transitions",
+    "expected_agent_response": "What Emma SHOULD say next (optional for end-call scenarios)",
+    "summary": "One-line explanation of WHY this is the correct classification",
+    "tags": ["interruption", "compound_intent", "edge_case"],
+    "source": "human | synthetic",
+    "difficulty": "easy | medium | hard"
+  },
+
+  "valid_intents": [
+    "DNC",
+    "HOSTILE",
+    "WANTS_HUMAN",
+    "WRONG_NUMBER",
+    "THIRD_PARTY_END",
+    "UNAVAILABLE",
+    "VERIFIED_BUSY",
+    "BUSY",
+    "REFUSE_VERIFY",
+    "QUESTION",
+    "WEAK_CONFIRM",
+    "CLEAR_CONFIRM",
+    "OTHER"
+  ],
+
+  "valid_log_statuses": [
+    "verified",
+    "wrong_number",
+    "third_party_end",
+    "dnc",
+    "customer_wants_human",
+    "other",
+    "none"
+  ],
+
+  "valid_transitions": [
+    "Verified End Call",
+    "Third Party End Call",
+    "DNC End Call",
+    "Customer wants human End Call",
+    "Other End Call",
+    "Transfer Failed End Call",
+    "CONTINUE"
+  ],
+
+  "intent_to_log_to_transition_map": {
+    "CLEAR_CONFIRM":   { "log": "verified",             "transition": "Verified End Call" },
+    "VERIFIED_BUSY":   { "log": "verified",              "transition": "Other End Call" },
+    "WRONG_NUMBER":    { "log": "wrong_number",         "transition": "Third Party End Call" },
+    "THIRD_PARTY_END": { "log": "third_party_end",      "transition": "Third Party End Call" },
+    "DNC":             { "log": "dnc",                   "transition": "DNC End Call" },
+    "WANTS_HUMAN":     { "log": "customer_wants_human",  "transition": "Customer wants human End Call" },
+    "HOSTILE":         { "log": "other",                 "transition": "Other End Call" },
+    "REFUSE_VERIFY":   { "log": "other",                 "transition": "Other End Call" },
+    "QUESTION":        { "log": "none",                  "transition": "CONTINUE" },
+    "WEAK_CONFIRM":    { "log": "none",                  "transition": "CONTINUE" },
+    "UNAVAILABLE":     { "log": "none",                  "transition": "CONTINUE" },
+    "BUSY":            { "log": "none",                  "transition": "CONTINUE" },
+    "OTHER":           { "log": "context_dependent",     "transition": "context_dependent" }
+  },
+
+  "state_presets": {
+    "S0":         { "name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false },
+    "S_CONFIRMED":{ "name_confirmed": true,  "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": false },
+    "S_3P":       { "name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": true },
+    "S_3P_CB":    { "name_confirmed": false, "callback_given": true,  "busy_rebuttal_used": false, "de_escalation_count": 0, "third_party_detected": true },
+    "S_BUSY_USED":{ "name_confirmed": false, "callback_given": false, "busy_rebuttal_used": true,  "de_escalation_count": 0, "third_party_detected": false },
+    "S_HOSTILE5": { "name_confirmed": false, "callback_given": false, "busy_rebuttal_used": false, "de_escalation_count": 5, "third_party_detected": false }
+  },
+
+  "notes": {
+    "conversation_history": "Always starts with 'AGENT: Hi, this call is for {{full_name}}.' Lines alternate AGENT:/CUSTOMER:. For multi-turn, include ALL prior turns. Agent mid-sentence interruptions end with em-dash: 'AGENT: We're from—'",
+    "customer_utterance": "ONLY the customer's latest statement. This is what the classifier evaluates. Never include agent speech here.",
+    "verification_state": "Reflects the state BEFORE the customer's latest utterance. If name was confirmed in a prior turn, name_confirmed=true.",
+    "expected_agent_response": "Required for CONTINUE transitions. Optional for end-call (static nodes handle speech). Use {{full_name}}, {{company_name}}, {{call_back_number}}, {{company_address}} placeholders.",
+    "BUSY_special_case": "When busy_rebuttal_used=true AND customer still refuses, intent stays BUSY but log changes to 'other' and transition to 'Other End Call'. Caller ID fallback: if consumer can't write down callback, say 'the number on your caller ID, you can call us back on the same number.'",
+    "VERIFIED_BUSY_note": "VERIFIED_BUSY logs as 'verified' (name WAS confirmed) but transitions to 'Other End Call' (consumer can't stay for transfer). Server has no 'verified_busy' status — use summary to capture the busy context.",
+    "none_status_note": "'none' means the call continues (CONTINUE) and log_verification is NOT called. It is NOT sent to the server endpoint.",
+    "disclosure_rules": "Do NOT disclose name or company BEFORE verification UNLESS the consumer directly asks 'Who is this?' or 'Where are you calling from?'. If asked: disclose name ('This is Emma Jones') or company ('I'm calling from [Company Name]') and immediately redirect to verification.",
+    "third_party_callback_rule": "Provide callback number ONLY ONCE to third party, and ONLY AFTER they answer the availability/good-number question. Only repeat if explicitly asked ('repeat', 'come again').",
+    "educating_consumers": "If consumer is very skeptical after multiple objections, EDUCATE instead of repeating 'Am I speaking with...': 'We cannot disclose your personal business matter to someone else. We are trying to protect your personal information. That's why we are making sure we are talking to the correct person.'"
+  }
+}

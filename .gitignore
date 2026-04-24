@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+gepa/.env
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# Generated artifacts
+compiled_module/
+gepa/compiled_module/
+examples_synthetic.json
+gepa/examples_synthetic.json
+retell_global_prompt.md
+retell_verification_prompt.md
+gepa/retell_global_prompt.md
+gepa/retell_verification_prompt.md
+optimized_retell_prompt_compact.md
